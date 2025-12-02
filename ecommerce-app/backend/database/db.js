@@ -96,7 +96,7 @@ const insertSampleProducts = () => {
     { name: 'Wireless Mouse', description: 'Ergonomic wireless mouse', price: 29.99, stock: 50 },
     { name: 'USB-C Cable', description: 'High-speed USB-C cable', price: 12.99, stock: 100 },
     { name: '4K Monitor', description: '27-inch 4K monitor', price: 399.99, stock: 15 },
-    { name: 'Mechanical Keyboard', description: 'RGB mechanical keyboard', price: 89.99, stock: 30 },
+    { name: 'Mechanical Keyboard', description: 'RGB mechanical keyboard', price: 89.99, stock: 30, image_url: '/images/keyboard1.jpg' },
     { name: 'Webcam HD', description: '1080p HD webcam', price: 59.99, stock: 25 }
   ];
 

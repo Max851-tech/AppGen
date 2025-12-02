@@ -28,7 +28,11 @@ const ProductCard = ({ product, onAddToCart }) => {
 
   return (
     <div className="product-card">
-      <div className="product-emoji">{emoji}</div>
+      {product.image_url ? (
+        <img src={product.image_url} alt={product.name} className="product-image" />
+      ) : (
+        <div className="product-emoji">{emoji}</div>
+      )}
       <div className="product-info">
         <h3 className="product-name">{product.name}</h3>
         <p className="product-description">{product.description}</p>
