@@ -4,10 +4,12 @@ import { useCart } from '../hooks/useCart';
 import ProductCard from '../components/ProductCard';
 import './Catalog.css';
 
+// Page Catalog : affiche la liste des produits et permet d'ajouter au panier
 const Catalog = ({ sessionId, onCartUpdate }) => {
   const { products, loading, error } = useProducts();
   const { addToCart } = useCart(sessionId);
 
+  // Wrapper pour ajouter un produit puis notifier le parent (mise à jour badge)
   const handleAddToCart = async (productId, quantity) => {
     try {
       await addToCart(productId, quantity);
@@ -17,6 +19,7 @@ const Catalog = ({ sessionId, onCartUpdate }) => {
     }
   };
 
+  // États de chargement / erreur / vide
   if (loading) {
     return (
       <div className="catalog-loading">

@@ -1,3 +1,7 @@
+// Gestionnaire de base de données SQLite (création et accès)
+// Fournit :
+// - initializeDatabase(): initialise la connexion et crée les tables si nécessaire
+// - getDatabase(): retourne l'objet `db` pour exécuter des requêtes
 const sqlite3 = require('sqlite3').verbose();
 const path = require('path');
 
@@ -5,6 +9,7 @@ const DB_PATH = path.resolve(__dirname, '../ecommerce.db');
 
 let db = null;
 
+// Ouvre la base de données SQLite et crée les tables si elles n'existent pas
 const initializeDatabase = () => {
   return new Promise((resolve, reject) => {
     db = new sqlite3.Database(DB_PATH, (err) => {
@@ -20,9 +25,11 @@ const initializeDatabase = () => {
   });
 };
 
+// Création des tables : products, cart_items, orders, order_items
+// Utilise db.serialize() pour s'assurer que les opérations s'exécutent séquentiellement
 const createTables = () => {
   db.serialize(() => {
-    // Products table
+    // Table produits
     db.run(`
       CREATE TABLE IF NOT EXISTS products (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -35,7 +42,7 @@ const createTables = () => {
       )
     `);
 
-    // Cart items table
+    // Table items du panier
     db.run(`
       CREATE TABLE IF NOT EXISTS cart_items (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -48,7 +55,7 @@ const createTables = () => {
       )
     `);
 
-    // Orders table
+    // Table commandes
     db.run(`
       CREATE TABLE IF NOT EXISTS orders (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -60,7 +67,7 @@ const createTables = () => {
       )
     `);
 
-    // Order items table
+    // Table items de commande
     db.run(`
       CREATE TABLE IF NOT EXISTS order_items (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -72,7 +79,7 @@ const createTables = () => {
         FOREIGN KEY (product_id) REFERENCES products(id)
       )
     `, () => {
-      // After all tables are created, check and insert sample products
+      // Après création des tables, on vérifie si des produits d'exemple existent
       db.get('SELECT COUNT(*) as count FROM products', (err, row) => {
         if (err) {
           console.error('Error checking products:', err);
@@ -82,6 +89,7 @@ const createTables = () => {
         const count = row ? row.count : 0;
         console.log(`📦 Current products in database: ${count}`);
         
+        // Si la table produits est vide, insérer des exemples
         if (count === 0) {
           insertSampleProducts();
         }
@@ -90,6 +98,8 @@ const createTables = () => {
   });
 };
 
+// Insère des produits d'exemple lors de la première initialisation
+// Remarque : n'écrase pas de données existantes
 const insertSampleProducts = () => {
   const sampleProducts = [
     { name: 'Laptop Pro', description: 'High-performance laptop', price: 1299.99, stock: 10 },
@@ -103,8 +113,8 @@ const insertSampleProducts = () => {
   let inserted = 0;
   sampleProducts.forEach(product => {
     db.run(
-      'INSERT INTO products (name, description, price, stock) VALUES (?, ?, ?, ?)',
-      [product.name, product.description, product.price, product.stock],
+      'INSERT INTO products (name, description, price, stock, image_url) VALUES (?, ?, ?, ?, ?) ',
+      [product.name, product.description, product.price, product.stock, product.image_url || null],
       function(err) {
         if (err) {
           console.error('Error inserting product:', err);
@@ -120,6 +130,7 @@ const insertSampleProducts = () => {
   });
 };
 
+// Retourne l'objet db pour exécuter des requêtes depuis les modèles
 const getDatabase = () => db;
 
 module.exports = {

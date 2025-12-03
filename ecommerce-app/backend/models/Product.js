@@ -1,6 +1,9 @@
 const { getDatabase } = require('../database/db');
 
+// Modèle Product : encapsule les opérations CRUD liées à la table `products`.
+// Les méthodes retournent des Promises pour être utilisées avec async/await.
 class Product {
+  // Récupère tous les produits
   static getAll() {
     return new Promise((resolve, reject) => {
       const db = getDatabase();
@@ -11,6 +14,7 @@ class Product {
     });
   }
 
+  // Récupère un produit par son ID
   static getById(id) {
     return new Promise((resolve, reject) => {
       const db = getDatabase();
@@ -21,6 +25,7 @@ class Product {
     });
   }
 
+  // Crée un produit et retourne l'objet inséré (avec id)
   static create(product) {
     return new Promise((resolve, reject) => {
       const db = getDatabase();
@@ -36,6 +41,7 @@ class Product {
     });
   }
 
+  // Décrémente le stock d'un produit (utilisé après un achat)
   static updateStock(id, quantity) {
     return new Promise((resolve, reject) => {
       const db = getDatabase();

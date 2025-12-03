@@ -5,6 +5,11 @@ import CartPage from './pages/Cart';
 import { useCart } from './hooks/useCart';
 import './App.css';
 
+// Composant racine de l'application React
+// - Gère la session utilisateur via localStorage (sessionId)
+// - Monte le Router et fournit les routes Catalog / Cart
+// - Affiche un badge avec le nombre d'articles dans le panier
+
 function App() {
   const [sessionId, setSessionId] = useState(() => {
     let id = localStorage.getItem('sessionId');

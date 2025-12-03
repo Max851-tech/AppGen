@@ -1,6 +1,9 @@
 const { getDatabase } = require('../database/db');
 
+// Modèle CartItem : opérations sur la table `cart_items`
+// Fournit des méthodes pour ajouter, lister, supprimer et mettre à jour des items
 class CartItem {
+  // Récupère les items du panier pour une session et joint les infos produit
   static getBySessionId(sessionId) {
     return new Promise((resolve, reject) => {
       const db = getDatabase();
@@ -16,11 +19,12 @@ class CartItem {
     });
   }
 
+  // Ajoute un item au panier : si l'item existe, incrémente la quantité
   static addItem(sessionId, productId, quantity, price) {
     return new Promise((resolve, reject) => {
       const db = getDatabase();
       
-      // Check if item already exists
+      // Vérifie si l'item existe déjà pour la session
       db.get(
         'SELECT id, quantity FROM cart_items WHERE session_id = ? AND product_id = ?',
         [sessionId, productId],
@@ -28,7 +32,7 @@ class CartItem {
           if (err) {
             reject(err);
           } else if (row) {
-            // Update quantity
+            // Met à jour la quantité existante
             db.run(
               'UPDATE cart_items SET quantity = quantity + ? WHERE id = ?',
               [quantity, row.id],
@@ -38,7 +42,7 @@ class CartItem {
               }
             );
           } else {
-            // Insert new item
+            // Insert un nouvel item
             db.run(
               'INSERT INTO cart_items (session_id, product_id, quantity, price) VALUES (?, ?, ?, ?)',
               [sessionId, productId, quantity, price],
@@ -53,6 +57,7 @@ class CartItem {
     });
   }
 
+  // Supprime un item du panier
   static removeItem(sessionId, productId) {
     return new Promise((resolve, reject) => {
       const db = getDatabase();
@@ -67,6 +72,7 @@ class CartItem {
     });
   }
 
+  // Vide le panier pour une session
   static clearCart(sessionId) {
     return new Promise((resolve, reject) => {
       const db = getDatabase();
@@ -81,6 +87,7 @@ class CartItem {
     });
   }
 
+  // Met à jour la quantité d'un item; si quantity <= 0, supprime l'item
   static updateQuantity(sessionId, productId, quantity) {
     return new Promise((resolve, reject) => {
       const db = getDatabase();

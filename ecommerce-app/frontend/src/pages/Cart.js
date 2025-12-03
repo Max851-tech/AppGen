@@ -96,3 +96,6 @@ const CartPage = ({ sessionId, onCheckout }) => {
 };
 
 export default CartPage;
+
+// Page Cart : affiche les items du panier, permet modification de quantités et paiement
+// Utilise `useCart` pour les opérations CRUD sur le panier et `usePayment` pour traiter le paiement

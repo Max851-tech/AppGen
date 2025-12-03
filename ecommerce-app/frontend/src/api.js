@@ -33,3 +33,7 @@ export const paymentService = {
 };
 
 export default apiClient;
+
+// Ce fichier centralise les appels HTTP vers le backend.
+// - `apiClient` est une instance axios avec baseURL configurée
+// - `productService`, `cartService`, `paymentService` sont des helpers réutilisables

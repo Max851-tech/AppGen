@@ -43,3 +43,7 @@ export const usePayment = () => {
     resetPaymentStatus
   };
 };
+
+// Hook `usePayment` : gère l'appel à l'API de paiement simulé
+// - processPayment(sessionId, amount, items) : envoie la requête et stocke orderId/success
+// - resetPaymentStatus() : réinitialise l'état

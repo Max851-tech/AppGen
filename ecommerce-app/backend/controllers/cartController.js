@@ -1,6 +1,9 @@
 const CartItem = require('../models/CartItem');
 const Product = require('../models/Product');
 
+// Controller panier : actions exposées aux routes pour gérer le panier
+
+// Récupère le contenu du panier pour une session donnée et calcule le total
 exports.getCart = async (req, res) => {
   try {
     const { sessionId } = req.params;
@@ -17,11 +20,14 @@ exports.getCart = async (req, res) => {
   }
 };
 
+// Ajoute un article au panier (ou incrémente la quantité si déjà présent)
+// Body attendu: { productId, quantity }
 exports.addToCart = async (req, res) => {
   try {
     const { sessionId } = req.params;
     const { productId, quantity } = req.body;
     
+    // Validation des données
     if (!productId || !quantity || quantity <= 0) {
       return res.status(400).json({ error: 'Invalid product or quantity' });
     }
@@ -31,6 +37,7 @@ exports.addToCart = async (req, res) => {
       return res.status(404).json({ error: 'Product not found' });
     }
     
+    // Vérifie le stock avant d'ajouter
     if (product.stock < quantity) {
       return res.status(400).json({ error: 'Insufficient stock' });
     }
@@ -42,6 +49,7 @@ exports.addToCart = async (req, res) => {
   }
 };
 
+// Supprime un article du panier (par productId)
 exports.removeFromCart = async (req, res) => {
   try {
     const { sessionId, productId } = req.params;
@@ -52,6 +60,8 @@ exports.removeFromCart = async (req, res) => {
   }
 };
 
+// Met à jour la quantité d'un article (remplace la quantité ou supprime si 0)
+// Body: { quantity }
 exports.updateCartItem = async (req, res) => {
   try {
     const { sessionId, productId } = req.params;
@@ -68,6 +78,7 @@ exports.updateCartItem = async (req, res) => {
   }
 };
 
+// Vider complètement le panier pour une session
 exports.clearCart = async (req, res) => {
   try {
     const { sessionId } = req.params;

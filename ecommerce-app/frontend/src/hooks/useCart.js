@@ -91,3 +91,8 @@ export const useCart = (sessionId) => {
     fetchCart
   };
 };
+
+// Hook `useCart` : encapsule la logique du panier côté client
+// - fetchCart(): récupère le panier depuis le backend
+// - addToCart/removeFromCart/updateQuantity/clearCart: actions côté client qui appellent l'API
+// Retourne également `total` et `loading`/`error` pour l'UI

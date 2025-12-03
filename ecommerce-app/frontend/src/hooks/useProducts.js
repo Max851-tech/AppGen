@@ -26,3 +26,6 @@ export const useProducts = () => {
 
   return { products, loading, error };
 };
+
+// Hook personnalisé `useProducts` : encapsule la récupération des produits
+// Retourne : { products, loading, error }

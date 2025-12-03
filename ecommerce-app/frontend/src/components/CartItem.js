@@ -2,6 +2,11 @@ import React from 'react';
 import './CartItem.css';
 
 const CartItem = ({ item, onUpdateQuantity, onRemove }) => {
+  // Composant représentant une ligne du panier
+  // Props:
+  // - item: objet { product_id, name, description, price, quantity, image_url }
+  // - onUpdateQuantity(productId, qty): met à jour la quantité
+  // - onRemove(productId): supprime l'item
   return (
     <div className="cart-item">
       <img src={item.image_url} alt={item.name} className="cart-item-image" />

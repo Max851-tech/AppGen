@@ -9,3 +9,6 @@ root.render(
     <App />
   </React.StrictMode>
 );
+
+// Point d'entrée frontend : monte le composant `App` dans #root
+// React.StrictMode actif en dev pour aider au debugging

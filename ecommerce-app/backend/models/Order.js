@@ -1,6 +1,8 @@
 const { getDatabase } = require('../database/db');
 
+// Modèle Order : gère la création et la lecture des commandes
 class Order {
+  // Crée une commande et insère ses order_items
   static create(sessionId, totalAmount, items) {
     return new Promise((resolve, reject) => {
       const db = getDatabase();
@@ -14,7 +16,7 @@ class Order {
           } else {
             const orderId = this.lastID;
             
-            // Insert order items
+            // Insère les items de la commande
             let itemsInserted = 0;
             items.forEach(item => {
               db.run(
@@ -24,6 +26,7 @@ class Order {
                   if (err) reject(err);
                   itemsInserted++;
                   if (itemsInserted === items.length) {
+                    // Retourne un résumé de la commande
                     resolve({ id: orderId, sessionId, totalAmount });
                   }
                 }
@@ -35,6 +38,7 @@ class Order {
     });
   }
 
+  // Récupère les commandes d'une session (regroupe les items en JSON)
   static getBySessionId(sessionId) {
     return new Promise((resolve, reject) => {
       const db = getDatabase();
@@ -52,6 +56,7 @@ class Order {
     });
   }
 
+  // Récupère une commande par son ID
   static getById(orderId) {
     return new Promise((resolve, reject) => {
       const db = getDatabase();
